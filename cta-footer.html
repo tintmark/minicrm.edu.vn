@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mẫu Form CTA Chân Trang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; /* Màu chủ đạo: Indigo */
+            --primary-hover: #4f46e5;
+            --bg-dark: #0f172a; /* Slate 900 - Nền phần footer */
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --input-focus: rgba(99, 102, 241, 0.5);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            /* Giả lập phần content phía trên */
+            background-color: #f1f5f9; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* --- STYLE CHO FORM CTA --- */
+        .cta-footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 80px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng ánh sáng nền (Glow) */
+        .cta-footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(15,23,42,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cta-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .cta-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 0;
+            max-width: 450px;
+        }
+
+        @media (max-width: 768px) {
+            .cta-content p { margin: 0 auto; }
+        }
+
+        .cta-form-wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--input-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .input-group {
+                flex-direction: column;
+            }
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px 18px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px var(--input-focus);
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 30px 20px;
+            color: #10b981; /* Emerald 500 */
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THÊM ĐOẠN NÀY VÀO PHẦN CHÂN TRANG (FOOTER) WEBSITE CỦA BẠN -->
+    <section class="cta-footer">
+        <div class="cta-container">
+            <!-- Phần Nội Dung Kêu Gọi -->
+            <div class="cta-content">
+                <h2>Sẵn sàng bắt đầu<br>dự án của bạn?</h2>
+                <p>Chúng tôi đang chờ để được hỗ trợ bạn! Hãy để lại thông tin, chuyên viên tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+            </div>
+            
+            <!-- Phần Form -->
+            <div class="cta-form-wrapper">
+                <!-- Chỗ target tới hidden iframe nếu muốn dùng fallback khi JS lỗi, nhưng ở đây ta dùng JS Fetch -->
+                <form id="google-form-cta" action="https://docs.google.com/forms/d/e/1FAIpQLSfGfvcaz9JlvSRW8uc01zb7_NJr0s6PFACa42ivb-IZvamqCw/formResponse" method="POST" target="hidden_iframe">
+                    
+                    <div class="input-group">
+                        <!-- Họ và Tên -->
+                        <input type="text" name="entry.155054392" placeholder="Họ và Tên *" autocomplete="name" required>
+                        <!-- Email Công Việc -->
+                        <input type="email" name="entry.411598991" id="cta-email" placeholder="Email công việc *" autocomplete="email" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <!-- Số Điện Thoại -->
+                        <input type="tel" name="entry.671135761" placeholder="Số điện thoại (Tùy chọn)" autocomplete="tel">
+                    </div>
+                    
+                    <div class="input-group">
+                        <!-- Nội dung Tin nhắn -->
+                        <textarea name="entry.1201606531" placeholder="Nội dung chi tiết yêu cầu của bạn..." rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" id="submit-btn">
+                        Gửi Yêu Cầu 
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </form>
+
+                <!-- Hiển thị khi gửi thành công -->
+                <div id="success-msg" class="success-message" style="display: none;">
+                    🎉 Cảm ơn bạn! Thông tin đã được gửi thành công. Chúng tôi sẽ liên hệ lại sớm nhất.
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- KẾT THÚC ĐOẠN CTA -->
+
+        <!-- Iframe ẩn để tiếp nhận response từ Google Form mà không load lại trang -->
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { showSuccess(); }"></iframe>
+        
+        <script>
+            var submitted = false;
+            
+            function showSuccess() {
+                // Ẩn form và hiện lời cảm ơn
+                document.getElementById('google-form-cta').style.display = 'none';
+                document.getElementById('success-msg').style.display = 'block';
+            }
+            
+            // Lắng nghe sự kiện submit lên form
+            document.getElementById('google-form-cta').addEventListener('submit', function() {
+                var btn = document.getElementById('submit-btn');
+                btn.innerHTML = 'Đang gửi...';
+                btn.disabled = true;
+                
+                // Đánh dấu là đã submit để khi iframe load sẽ gọi hàm showSuccess
+                submitted = true;
+            });
+        </script>
+</body>
+</html>

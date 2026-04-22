@@ -386,6 +386,63 @@
     </div>
   </div>
 
+  <!-- ─── CTA FORM ─── -->
+  <section class="cta-footer">
+      <div class="cta-container">
+          <!-- Phần Nội Dung Kêu Gọi -->
+          <div class="cta-content">
+              <h2>Sẵn sàng bắt đầu<br>dự án của bạn?</h2>
+              <p>Chúng tôi đang chờ để được hỗ trợ bạn! Hãy để lại thông tin, chuyên viên tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+          </div>
+          
+          <!-- Phần Form -->
+          <div class="cta-form-wrapper">
+              <form id="google-form-cta" action="https://docs.google.com/forms/d/e/1FAIpQLSfGfvcaz9JlvSRW8uc01zb7_NJr0s6PFACa42ivb-IZvamqCw/formResponse" method="POST" target="hidden_iframe_cta">
+                  
+                  <div class="input-group">
+                      <input type="text" name="entry.155054392" placeholder="Họ và Tên *" autocomplete="name" required>
+                      <input type="email" name="entry.411598991" id="cta-email" placeholder="Email công việc *" autocomplete="email" required>
+                  </div>
+                  
+                  <div class="input-group">
+                      <input type="tel" name="entry.671135761" placeholder="Số điện thoại (Tùy chọn)" autocomplete="tel">
+                  </div>
+                  
+                  <div class="input-group">
+                      <textarea name="entry.1201606531" placeholder="Nội dung chi tiết yêu cầu của bạn..." rows="3"></textarea>
+                  </div>
+                  
+                  <button type="submit" id="cta-submit-btn" class="cta-submit-btn">
+                      Gửi Yêu Cầu 
+                      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </button>
+              </form>
+
+              <!-- Hiển thị khi gửi thành công -->
+              <div id="cta-success-msg" class="cta-success-message" style="display: none;">
+                  🎉 Cảm ơn bạn! Thông tin đã được gửi thành công. Chúng tôi sẽ liên hệ lại sớm nhất.
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Iframe ẩn để nhận response từ Google Form -->
+  <iframe name="hidden_iframe_cta" id="hidden_iframe_cta" style="display:none;" onload="if(window.ctaSubmitted) { showCtaSuccess(); }"></iframe>
+  
+  <script>
+      window.ctaSubmitted = false;
+      function showCtaSuccess() {
+          document.getElementById('google-form-cta').style.display = 'none';
+          document.getElementById('cta-success-msg').style.display = 'block';
+      }
+      document.getElementById('google-form-cta').addEventListener('submit', function() {
+          var btn = document.getElementById('cta-submit-btn');
+          btn.innerHTML = 'Đang gửi...';
+          btn.disabled = true;
+          window.ctaSubmitted = true;
+      });
+  </script>
+
   <!-- FOOTER -->
   <div class="footer">
     <div class="footer-logo">MI9</div>

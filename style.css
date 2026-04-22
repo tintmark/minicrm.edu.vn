@@ -396,3 +396,67 @@ Text Domain: miniai-data
     .temp-section { grid-template-columns: 1fr; }
     .lifecycle-flow { justify-content: flex-start; }
   }
+
+  /* ─── CTA FORM ─── */
+  .cta-footer {
+    background: linear-gradient(145deg, rgba(0,194,255,0.05), rgba(255,95,31,0.03));
+    border: 1px solid rgba(0,194,255,0.15);
+    border-radius: 24px;
+    padding: 48px 32px;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.9s 1s ease both;
+  }
+  .cta-footer::after {
+    content: 'CTA'; position: absolute; bottom: -20px; right: -10px;
+    font-size: 150px; font-weight: 900; color: rgba(0,194,255,0.03); 
+    line-height: 1; font-family: 'Space Mono', monospace; pointer-events: none;
+  }
+  .cta-container {
+    max-width: 1000px; margin: 0 auto; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 1;
+  }
+  @media (max-width: 768px) {
+    .cta-container { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+  }
+  .cta-content h2 {
+    font-size: 32px; font-weight: 900; margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--blue) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2;
+  }
+  .cta-content p {
+    font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 400px;
+  }
+  @media (max-width: 768px) { .cta-content p { margin: 0 auto; } }
+  .cta-form-wrapper {
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 24px; position: relative;
+  }
+  .cta-form-wrapper .input-group { display: flex; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 500px) { .cta-form-wrapper .input-group { flex-direction: column; } }
+  .cta-form-wrapper input, .cta-form-wrapper textarea {
+    width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: var(--white);
+    font-size: 13px; font-family: inherit; transition: border-color 0.3s;
+  }
+  .cta-form-wrapper input:focus, .cta-form-wrapper textarea:focus {
+    outline: none; border-color: var(--blue); background: rgba(0,194,255,0.04);
+  }
+  .cta-form-wrapper input::placeholder, .cta-form-wrapper textarea::placeholder {
+    color: rgba(255,255,255,0.25);
+  }
+  .cta-form-wrapper textarea { resize: vertical; min-height: 80px; }
+  .cta-submit-btn {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, var(--blue), #0088ff);
+    color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+  }
+  .cta-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px var(--blue); }
+  .cta-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  .cta-success-message {
+    text-align: center; padding: 20px; color: var(--green); background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.2); border-radius: 12px; font-size: 14px; font-weight: 600;
+    animation: fadeUp 0.5s ease;
+  }
